@@ -1,6 +1,16 @@
 name: Monthly build and deploy
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'templates/**'
+      - 'content/**'
+      - 'static/**'
+      - 'pipeline/**'
+      - 'data/**'
+      - 'requirements.txt'
+      - '.github/workflows/**'
   schedule:
     # 06:00 UTC on the 7th of each month (after CH snapshot is published)
     - cron: '0 6 7 * *'
