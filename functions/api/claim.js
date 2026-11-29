@@ -68,10 +68,10 @@ export async function onRequestPost(context) {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      from: 'Good Business Pays <noreply@goodbusinesspays.com>',
+      from: 'Good Business Pays <onboarding@resend.dev>',
       to: [email],
       subject: `Confirm your claim for ${name}`,
-      html: verifyHtml(full_name.split(' ')[0], name, verifyUrl),
+      html: verifyHtml(full_name.split(' ')[0], name, verifyUrl, origin),
     }),
   });
 
@@ -86,17 +86,17 @@ export async function onRequestPost(context) {
   return json({ ok: true });
 }
 
-function verifyHtml(firstName, company, verifyUrl) {
+function verifyHtml(firstName, company, verifyUrl, origin) {
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   return `<!doctype html>
 <html><head><meta charset="utf-8"></head>
 <body style="font-family:Arial,sans-serif;color:#013825;max-width:560px;margin:0 auto;padding:32px 16px;">
-<img src="https://portal.goodbusinesspays.com/static/design-system/logos/gbp-mark-green.png" alt="Good Business Pays" width="48" height="48">
+<img src="${esc(origin)}/static/design-system/logos/gbp-mark-green.png" alt="Good Business Pays" width="48" height="48">
 <h1 style="font-size:24px;margin:24px 0 8px;">Confirm your claim for ${esc(company)}</h1>
 <p style="margin:0 0 24px;font-size:16px;line-height:24px;">Hello ${esc(firstName)}, click the button below to confirm your email and continue claiming the profile for ${esc(company)}. This link expires in 30 minutes.</p>
 <a href="${esc(verifyUrl)}" style="display:inline-block;padding:14px 28px;background:#013825;color:#ffffff;text-decoration:none;font-weight:700;font-size:16px;border-radius:999px;">Confirm and continue</a>
 <p style="margin:24px 0 0;font-size:14px;color:#4b6258;">If you did not request this, ignore this email. The link expires automatically.</p>
-<p style="margin:8px 0 0;font-size:13px;color:#4b6258;">Good Business Pays CIC &middot; <a href="https://portal.goodbusinesspays.com/privacy" style="color:#013825;">Privacy policy</a></p>
+<p style="margin:8px 0 0;font-size:13px;color:#4b6258;">Good Business Pays CIC &middot; <a href="${esc(origin)}/privacy" style="color:#013825;">Privacy policy</a></p>
 </body></html>`;
 }
 
