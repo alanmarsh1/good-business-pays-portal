@@ -4,15 +4,13 @@ date: "2023-06-29"
 slug: "nhs-trust-payments"
 ---
 
-![IMAGE_PLACEHOLDER](https://goodbusinesspays.com/wp-content/uploads/2023/08/NHST-PAYMENTS-1024x577.png)
-
 In late 2023, we began to hear from a number of organisations, that NHS Trusts were ‘slow to pay’, so we decided to ask them to provide their payment performance times via a Freedom of Information Act(FOI) request.
 
 We received responses from just over 200 NHS Trusts across England.
 
 We asked them for the average time taken to pay all supplier invoices in 2023 and the percentage of invoices paid late (not just internal NHS invoices). Their responses are below.
 
-For the most part, the NHS Trusts report relatively fast payments to their suppliers with the exception of a small number of Trusts. Good Business Pays would be [interested to hear from NHS suppliers](<https://goodbusinesspays.com/resources/>) if the figures below are what has been experienced.
+For the most part, the NHS Trusts report relatively fast payments to their suppliers with the exception of a small number of Trusts. Good Business Pays would be [interested to hear from NHS suppliers](mailto:info@goodbusinesspays.com) if the figures below are what has been experienced.
 
 Key: 'NA' denotes no available data
 
@@ -227,6 +225,4 @@ Wrightington, Wigan and Leigh NHS Foundation Trust| 24| 82| 13| 13| 5| 11
 Wye Valley NHS Trust| 19| 89| 8| 8| 3| 12  
 Yeovil District Hospital| 18| 87| 9| 9| 5| 14  
 York and Scarborough Teaching Hospitals Foundation Trust| NA| 88| NA| NA| NA| 12  
-Yorkshire Ambulance Service NHS Trust| 10| 94| 2| 2| 4| 6  
-`  
-`
+Yorkshire Ambulance Service NHS Trust| 10| 94| 2| 2| 4| 6

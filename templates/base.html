@@ -13,6 +13,24 @@
 </head>
 <body>
   {% block body %}{% endblock %}
+  <script>
+  (function(){
+    document.querySelectorAll('.gbp-nav-drop').forEach(function(drop){
+      var btn = drop.querySelector('.gbp-nav-drop__btn');
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var open = drop.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    });
+    document.addEventListener('click', function(){
+      document.querySelectorAll('.gbp-nav-drop.is-open').forEach(function(d){
+        d.classList.remove('is-open');
+        d.querySelector('.gbp-nav-drop__btn').setAttribute('aria-expanded','false');
+      });
+    });
+  })();
+  </script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

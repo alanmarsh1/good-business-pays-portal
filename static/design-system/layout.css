@@ -75,7 +75,8 @@ a:hover { color: var(--deep); }
 .gbp-nav-drop__chevron { width: 10px; height: 7px; flex-shrink: 0; }
 .gbp-nav-drop__menu { position: absolute; top: calc(100% + 10px); left: -12px; min-width: 196px; background: var(--forest); border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; padding: 6px; display: none; z-index: 200; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
 .gbp-nav-drop:hover .gbp-nav-drop__menu,
-.gbp-nav-drop:focus-within .gbp-nav-drop__menu { display: flex; flex-direction: column; }
+.gbp-nav-drop:focus-within .gbp-nav-drop__menu,
+.gbp-nav-drop.is-open .gbp-nav-drop__menu { display: flex; flex-direction: column; }
 .gbp-nav-drop__menu a { display: block; padding: 9px 12px; border-radius: 4px; font-size: 14px; font-weight: 500; text-decoration: none; color: var(--white); white-space: nowrap; }
 .gbp-nav-drop__menu a:hover { background: rgba(255,255,255,0.1); color: var(--signal); }
 
