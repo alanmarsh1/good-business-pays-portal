@@ -12,7 +12,7 @@ SERVICES OFFERED:
 
 [BACK TO VILLAGE](<https://goodbusinesspays.com/the-village-of-solutions/>)
 
-![IMAGE_PLACEHOLDER](https://goodbusinesspays.com/wp-content/uploads/2022/02/IoD-CENTRAL-logo-social-LINKEDIN.png)
+![Institute of Directors logo](/static/uploads/supporters/institute-of-directors.png)
 
 GET IN TOUCH:
 

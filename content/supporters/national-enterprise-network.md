@@ -28,7 +28,7 @@ OUR MEMBERSHIP OFFERS:
 
 [ BACK TO THE VILLAGE](<https://goodbusinesspays.com/the-village-of-solutions/>)
 
-[![IMAGE_PLACEHOLDER](https://goodbusinesspays.com/wp-content/uploads/2022/05/logo-1.png)](<https://happipreneur.com>)
+[![National Enterprise Network logo](/static/uploads/supporters/national-enterprise-network.png)](https://www.nationalenterprisenetwork.org/)
 
 GET IN TOUCH:
 

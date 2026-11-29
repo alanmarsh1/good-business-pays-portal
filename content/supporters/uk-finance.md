@@ -14,7 +14,7 @@ SERVICES:
 
 [ BACK TO THE VILLAGE](<https://goodbusinesspays.com/the-village-of-solutions/>)
 
-[![IMAGE_PLACEHOLDER](https://goodbusinesspays.com/wp-content/uploads/2023/05/UK-Finance-300x160-1.jpeg)](<https://happipreneur.com>)
+[![UK Finance logo](/static/uploads/supporters/uk-finance.jpeg)](https://www.ukfinance.org.uk/)
 
 GET IN TOUCH:
 

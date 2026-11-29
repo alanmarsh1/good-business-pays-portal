@@ -24,7 +24,7 @@ OUR MEMBERSHIP OFFERS:
 
 [ BACK TO THE VILLAGE](<https://goodbusinesspays.com/the-village-of-solutions/>)
 
-[![IMAGE_PLACEHOLDER](https://goodbusinesspays.com/wp-content/uploads/2023/05/download-2.png)](<https://happipreneur.com>)
+[![Your Business Community logo](/static/uploads/supporters/your-business-community.png)](https://yourbusinesscommunity.co.uk/)
 
 GET IN TOUCH:
 

@@ -14,7 +14,7 @@ SERVICES OFFERED:
 
 [ BACK TO VILLAGE](<https://goodbusinesspays.com/the-village-of-solutions/>)
 
-![IMAGE_PLACEHOLDER](https://goodbusinesspays.com/wp-content/uploads/2021/06/mc_symbol.svg)
+![Mastercard logo](/static/uploads/supporters/mastercard.svg)
 
 GET IN TOUCH:
 

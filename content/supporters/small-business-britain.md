@@ -20,7 +20,7 @@ SERVICES:
 
 [BACK TO THE VILLAGE](<https://goodbusinesspays.com/the-village-of-solutions/>)
 
-[![IMAGE_PLACEHOLDER](https://goodbusinesspays.com/wp-content/uploads/2023/05/Small-Business-Britain-Footer-300x183-1.png)](<https://happipreneur.com>)
+[![Small Business Britain logo](/static/uploads/supporters/small-business-britain.png)](https://smallbusinessbritain.uk/)
 
 GET IN TOUCH:
 

@@ -12,7 +12,7 @@ SHARE THIS PAGE:
 
 [__](<mailto:?subject=NED+On+Board&body=https://goodbusinesspays.com/wp-json/wp/v2/pages?per_page=100&_fields=id,date,slug,title,content,excerpt,status,parent> "Email this")[__](<https://www.facebook.com/sharer/sharer.php?u=https://goodbusinesspays.com/wp-json/wp/v2/pages?per_page=100&_fields=id,date,slug,title,content,excerpt,status,parent&quote=NED+On+Board> "Share this")[__](<https://twitter.com/intent/tweet?text=NED+On+Board&url=https://goodbusinesspays.com/wp-json/wp/v2/pages?per_page=100&_fields=id,date,slug,title,content,excerpt,status,parent> "Share this")[__](<https://www.linkedin.com/shareArticle?mini=true&url=https://goodbusinesspays.com/wp-json/wp/v2/pages?per_page=100&_fields=id,date,slug,title,content,excerpt,status,parent> "Share this")
 
-![IMAGE_PLACEHOLDER](https://goodbusinesspays.com/wp-content/uploads/2022/05/NEDonBoard-Logo-2-1024x1024.webp)
+![NED on Board logo](/static/uploads/supporters/ned-on-board.webp)
 
 GET IN TOUCH:
 

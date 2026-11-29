@@ -24,7 +24,7 @@ SHARE THIS PAGE:
 
 [__](<mailto:?subject=Previse+Ltd&body=https://goodbusinesspays.com/wp-json/wp/v2/pages?per_page=100&_fields=id,date,slug,title,content,excerpt,status,parent> "Email this")[__](<https://www.facebook.com/sharer/sharer.php?u=https://goodbusinesspays.com/wp-json/wp/v2/pages?per_page=100&_fields=id,date,slug,title,content,excerpt,status,parent&quote=Previse+Ltd> "Share this")[__](<https://twitter.com/intent/tweet?text=Previse+Ltd&url=https://goodbusinesspays.com/wp-json/wp/v2/pages?per_page=100&_fields=id,date,slug,title,content,excerpt,status,parent> "Share this")[__](<https://www.linkedin.com/shareArticle?mini=true&url=https://goodbusinesspays.com/wp-json/wp/v2/pages?per_page=100&_fields=id,date,slug,title,content,excerpt,status,parent> "Share this")
 
-![IMAGE_PLACEHOLDER](https://goodbusinesspays.com/wp-content/uploads/2021/06/previse__std.svg)
+![Previse logo](/static/uploads/supporters/previse.svg)
 
 GET IN TOUCH:
 
