@@ -8,6 +8,7 @@ on:
       - 'content/**'
       - 'static/**'
       - 'pipeline/**'
+      - 'functions/**'
       - 'data/**'
       - 'requirements.txt'
       - '.github/workflows/**'
