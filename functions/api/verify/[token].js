@@ -36,13 +36,13 @@ export async function onRequestGet(context) {
     `INSERT INTO sessions (id, claim_id, expires_at) VALUES (?, ?, ?)`
   ).bind(sessionId, row.claim_id, expiresAt).run();
 
-  // Notify admin — fire-and-forget, non-fatal
+  // Notify admin — non-fatal but awaited so errors appear in function logs
   if (env.RESEND_API_KEY && env.ADMIN_SECRET && env.ADMIN_EMAIL) {
-    const origin = new URL(request.url).origin;
-    const approveUrl = `${origin}/api/admin/decide?id=${row.claim_id}&action=approve&key=${encodeURIComponent(env.ADMIN_SECRET)}`;
-    const rejectUrl = `${origin}/api/admin/decide?id=${row.claim_id}&action=reject&key=${encodeURIComponent(env.ADMIN_SECRET)}`;
-    context.waitUntil(
-      fetch('https://api.resend.com/emails', {
+    try {
+      const origin = new URL(request.url).origin;
+      const approveUrl = `${origin}/api/admin/decide?id=${row.claim_id}&action=approve&key=${encodeURIComponent(env.ADMIN_SECRET)}`;
+      const rejectUrl = `${origin}/api/admin/decide?id=${row.claim_id}&action=reject&key=${encodeURIComponent(env.ADMIN_SECRET)}`;
+      const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${env.RESEND_API_KEY}`,
@@ -54,8 +54,17 @@ export async function onRequestGet(context) {
           subject: `New claim: ${row.company_name}`,
           html: adminNotificationHtml(row, approveUrl, rejectUrl, origin),
         }),
-      })
-    );
+      });
+      if (!r.ok) console.error('Admin notification failed:', r.status, await r.text());
+    } catch (e) {
+      console.error('Admin notification error:', e);
+    }
+  } else {
+    console.error('Admin notification skipped — missing env vars:', {
+      hasResendKey: !!env.RESEND_API_KEY,
+      hasAdminSecret: !!env.ADMIN_SECRET,
+      hasAdminEmail: !!env.ADMIN_EMAIL,
+    });
   }
 
   const redirectUrl = `/claim/?n=${encodeURIComponent(row.company_number)}&verified=1`;
