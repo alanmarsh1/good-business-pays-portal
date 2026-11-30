@@ -61,14 +61,14 @@
     var banner = document.querySelector('[data-unclaimed-banner]');
     if (banner) banner.style.display = 'none';
 
-    // Company logo
+    // Company logo — goes before the eyebrow so it sits above the company name
     if (profile.logo_r2_key) {
       var logoEl = document.createElement('img');
       logoEl.src = '/api/logo/' + number;
       logoEl.alt = '';
       logoEl.setAttribute('aria-hidden', 'true');
-      logoEl.style.cssText = 'display:block;width:72px;height:72px;object-fit:contain;background:#fff;border-radius:8px;padding:6px;margin-top:16px;';
-      ph.appendChild(logoEl);
+      logoEl.style.cssText = 'display:block;width:72px;height:72px;object-fit:contain;background:#fff;border-radius:8px;padding:6px;margin-bottom:16px;';
+      ph.insertBefore(logoEl, ph.firstChild);
     }
 
     // Claimed badge + website row
@@ -106,7 +106,7 @@
       '<section class="gbp-card"><div class="gbp-supply">';
 
     if (profile.intro) {
-      html += '<div><p>' + escNl(profile.intro) + '</p></div>';
+      html += '<div><h3>About ' + esc(companyName) + '</h3><p>' + escNl(profile.intro) + '</p></div>';
     }
     if (profile.getting_paid_rules) {
       html += '<div><h3>Getting paid</h3><p>' + escNl(profile.getting_paid_rules) + '</p></div>';
