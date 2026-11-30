@@ -3,7 +3,7 @@
 // the owner to step 4 of the claim flow.
 
 export async function onRequestGet(context) {
-  const { params, env } = context;
+  const { params, env, request } = context;
   const { token } = params;
 
   const now = new Date().toISOString();
