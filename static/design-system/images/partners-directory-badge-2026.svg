@@ -1,0 +1,23 @@
+<svg width="400" height="400" viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>Good Business Partner Directory 2026</title>
+<desc>Circular seal for the Good Business Partners Directory 2026</desc>
+<defs>
+  <path id="ring" d="M 59,340 A 281,281 0 0,1 621,340 A 281,281 0 0,1 59,340"/>
+</defs>
+<circle cx="340" cy="340" r="320" fill="#012b1a"/>
+<circle cx="340" cy="340" r="320" fill="none" stroke="#3de87a" stroke-width="3.5"/>
+<circle cx="340" cy="340" r="306" fill="none" stroke="#3de87a" stroke-width="1.5" stroke-dasharray="3 8"/>
+<circle cx="340" cy="340" r="262" fill="none" stroke="#3de87a" stroke-width="2"/>
+<text font-family="Arial,Helvetica,sans-serif" font-size="12.5" fill="#3de87a" font-weight="700">
+  <textPath href="#ring" startOffset="0%" textLength="1766" lengthAdjust="spacing">· GOOD BUSINESS PARTNERS · GOOD BUSINESS PARTNERS · GOOD BUSINESS PARTNERS · GOOD BUSINESS PARTNERS · GOOD BUSINESS PARTNERS · GOOD BUSINESS PARTNERS ·</textPath>
+</text>
+<text x="340" y="254" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="46" font-weight="800" fill="#3de87a">2026</text>
+<line x1="220" y1="273" x2="286" y2="273" stroke="#3de87a" stroke-width="1.5"/>
+<line x1="394" y1="273" x2="460" y2="273" stroke="#3de87a" stroke-width="1.5"/>
+<rect x="311" y="291" width="26" height="26" rx="6" fill="#3de87a"/>
+<rect x="343" y="291" width="26" height="26" rx="6" fill="#3de87a"/>
+<rect x="311" y="323" width="26" height="26" rx="6" fill="#3de87a"/>
+<rect x="343" y="323" width="26" height="26" rx="6" fill="#3de87a"/>
+<text x="340" y="406" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="50" font-weight="800" fill="#ffffff">PARTNER</text>
+<text x="340" y="464" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="50" font-weight="800" fill="#ffffff">DIRECTORY</text>
+</svg>
