@@ -110,23 +110,58 @@
         <h2 id="perf" class="gbp-ph-title">How businesses perform</h2>
         <div class="gbp-ph-meta">Our research into who pays on time, and who doesn't.</div>
       </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px;">
+
+        {# Featured: Payment Watchlist #}
+        <a class="gbp-card" href="/watchlist/" style="text-decoration: none; padding: 0; overflow: hidden; gap: 0;">
+          <img src="/static/uploads/watchlist-spring-2026.png" alt="The Late &amp; Slow Payment Watchlist Spring 2026" style="width: 100%; height: 200px; object-fit: cover; display: block;">
+          <div style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
+            <span class="gbp-chip" style="align-self: flex-start;">Spring 2026</span>
+            <h3 class="gbp-card-title" style="margin: 0;">Late &amp; Slow Payment Watchlist</h3>
+            <span class="gbp-card-note" style="margin: 0;">223 companies taking more than 50 days to pay suppliers — down 16% year-on-year. Over £8.75 billion in late payments reported.</span>
+            <span style="margin-top: 8px; font-weight: 600; font-size: 14px; color: #013825;">Read the Spring 2026 Watchlist →</span>
+          </div>
+        </a>
+
+        {# Sector Analysis #}
+        <a class="gbp-card" href="/how-businesses-perform/sector-analysis/" style="text-decoration: none; gap: 0; padding: 0; overflow: hidden;">
+          <div style="background: #013825; padding: 20px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            {% set sectors = [("Retail", 48), ("Construction", 51), ("Manufacturing", 44), ("Energy", 57), ("Pharma", 38), ("Banking", 32)] %}
+            {% for name, days in sectors %}
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <div style="flex: 1; height: 6px; background: rgba(255,255,255,0.15); border-radius: 3px; overflow: hidden;">
+                <div style="width: {{ [(days / 70 * 100)|int, 100]|min }}%; height: 100%; background: {% if days <= 40 %}#00ff7f{% elif days <= 55 %}#f5a623{% else %}#e05252{% endif %}; border-radius: 3px;"></div>
+              </div>
+              <span style="font-size: 11px; color: rgba(255,255,255,0.75); white-space: nowrap; min-width: 60px; text-align: right;">{{ name }}</span>
+            </div>
+            {% endfor %}
+          </div>
+          <div style="padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 8px; flex: 1;">
+            <span class="gbp-chip" style="align-self: flex-start;">2025</span>
+            <h3 class="gbp-card-title" style="margin: 0;">Sector Analysis</h3>
+            <span class="gbp-card-note" style="margin: 0;">Fastest and slowest paying companies ranked across 12 UK industry sectors — from Banking &amp; Insurance to Retail and Utilities.</span>
+            <span style="margin-top: 8px; font-weight: 600; font-size: 14px; color: #013825;">View all 12 sectors →</span>
+          </div>
+        </a>
+
+      </div>
       <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;">
         <a class="gbp-card" href="/search/" style="text-decoration: none; gap: 8px;">
           <h3 class="gbp-card-title">Search payment records</h3>
           <span class="gbp-card-note" style="margin: 0;">Check how over 10,000 UK companies pay their suppliers.</span>
         </a>
+        <a class="gbp-card" href="/la-payments/" style="text-decoration: none; gap: 8px;">
+          <h3 class="gbp-card-title">Local authority payments</h3>
+          <span class="gbp-card-note" style="margin: 0;">Payment performance data from every UK local authority, obtained via FOI.</span>
+        </a>
+        <a class="gbp-card" href="/nhs-trust-payments/" style="text-decoration: none; gap: 8px;">
+          <h3 class="gbp-card-title">NHS trust payments</h3>
+          <span class="gbp-card-note" style="margin: 0;">Payment data from over 200 NHS trusts across England, via FOI request.</span>
+        </a>
         <a class="gbp-card" href="/directory/" style="text-decoration: none; gap: 8px;">
           <span class="gbp-chip" style="align-self: flex-start;">2026</span>
           <h3 class="gbp-card-title">Fast Payer Award winners</h3>
-          <span class="gbp-card-note" style="margin: 0;">The companies paying their suppliers fastest.</span>
-        </a>
-        <a class="gbp-card" href="/methodology/" style="text-decoration: none; gap: 8px;">
-          <h3 class="gbp-card-title">How recognition works</h3>
-          <span class="gbp-card-note" style="margin: 0;">How the payment score, awards and accreditation are calculated.</span>
-        </a>
-        <a class="gbp-card" href="/for-companies/" style="text-decoration: none; gap: 8px;">
-          <h3 class="gbp-card-title">Claim your profile</h3>
-          <span class="gbp-card-note" style="margin: 0;">Every large UK company already has a profile. Claim yours for free.</span>
+          <span class="gbp-card-note" style="margin: 0;">The companies paying their suppliers fastest, ranked.</span>
         </a>
       </div>
     </section>
