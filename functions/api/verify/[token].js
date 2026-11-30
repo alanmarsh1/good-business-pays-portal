@@ -10,7 +10,7 @@ export async function onRequestGet(context) {
 
   const row = await env.DB.prepare(
     `SELECT t.token, t.claim_id, t.expires_at, t.used_at,
-            p.company_number, p.company_name
+            p.company_number, p.company_name, p.full_name, p.job_title, p.email, p.area, p.linkedin_url
      FROM tokens t
      JOIN pending_claims p ON p.id = t.claim_id
      WHERE t.token = ?`
@@ -36,6 +36,28 @@ export async function onRequestGet(context) {
     `INSERT INTO sessions (id, claim_id, expires_at) VALUES (?, ?, ?)`
   ).bind(sessionId, row.claim_id, expiresAt).run();
 
+  // Notify admin — fire-and-forget, non-fatal
+  if (env.RESEND_API_KEY && env.ADMIN_SECRET && env.ADMIN_EMAIL) {
+    const origin = new URL(request.url).origin;
+    const approveUrl = `${origin}/api/admin/decide?id=${row.claim_id}&action=approve&key=${encodeURIComponent(env.ADMIN_SECRET)}`;
+    const rejectUrl = `${origin}/api/admin/decide?id=${row.claim_id}&action=reject&key=${encodeURIComponent(env.ADMIN_SECRET)}`;
+    context.waitUntil(
+      fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${env.RESEND_API_KEY}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: 'Good Business Pays <onboarding@resend.dev>',
+          to: [env.ADMIN_EMAIL],
+          subject: `New claim: ${row.company_name}`,
+          html: adminNotificationHtml(row, approveUrl, rejectUrl, origin),
+        }),
+      })
+    );
+  }
+
   const redirectUrl = `/claim/?n=${encodeURIComponent(row.company_number)}&verified=1`;
   const maxAge = 30 * 24 * 60 * 60;
 
@@ -46,6 +68,38 @@ export async function onRequestGet(context) {
       'Set-Cookie': `__Secure-gbp_session=${sessionId}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`,
     },
   });
+}
+
+function adminNotificationHtml(claim, approveUrl, rejectUrl, origin) {
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const profileUrl = `${origin}/company/${esc(claim.company_number)}/`;
+  return `<!doctype html>
+<html><head><meta charset="utf-8"></head>
+<body style="font-family:Arial,sans-serif;color:#013825;max-width:600px;margin:0 auto;padding:32px 16px;">
+<img src="${esc(origin)}/static/design-system/logos/gbp-mark-green.png" alt="Good Business Pays" width="48" height="48">
+<h1 style="font-size:22px;margin:24px 0 4px;">New claim received</h1>
+<p style="margin:0 0 24px;font-size:15px;color:#4b6258;">Someone has verified their email to claim a company profile.</p>
+
+<table style="width:100%;border-collapse:collapse;font-size:15px;margin:0 0 28px;">
+  <tr><td style="padding:8px 12px;background:#f5f7f5;width:140px;font-weight:600;">Company</td>
+      <td style="padding:8px 12px;background:#f5f7f5;"><a href="${profileUrl}" style="color:#013825;">${esc(claim.company_name)}</a></td></tr>
+  <tr><td style="padding:8px 12px;font-weight:600;">Name</td>
+      <td style="padding:8px 12px;">${esc(claim.full_name)}</td></tr>
+  <tr><td style="padding:8px 12px;background:#f5f7f5;font-weight:600;">Job title</td>
+      <td style="padding:8px 12px;background:#f5f7f5;">${esc(claim.job_title)}</td></tr>
+  <tr><td style="padding:8px 12px;font-weight:600;">Email</td>
+      <td style="padding:8px 12px;">${esc(claim.email)}</td></tr>
+  <tr><td style="padding:8px 12px;background:#f5f7f5;font-weight:600;">Area</td>
+      <td style="padding:8px 12px;background:#f5f7f5;">${esc(claim.area)}</td></tr>
+  ${claim.linkedin_url ? `<tr><td style="padding:8px 12px;font-weight:600;">LinkedIn</td>
+      <td style="padding:8px 12px;"><a href="${esc(claim.linkedin_url)}" style="color:#013825;">${esc(claim.linkedin_url)}</a></td></tr>` : ''}
+</table>
+
+<a href="${esc(approveUrl)}" style="display:inline-block;padding:14px 28px;background:#013825;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;margin-right:12px;">Approve claim</a>
+<a href="${esc(rejectUrl)}" style="display:inline-block;padding:13px 28px;background:#ffffff;color:#013825;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;border:2px solid #013825;">Reject claim</a>
+
+<p style="margin:28px 0 0;font-size:13px;color:#4b6258;">These buttons change the claim status immediately. Clicking Approve makes the company profile live.</p>
+</body></html>`;
 }
 
 function errorPage(message) {
