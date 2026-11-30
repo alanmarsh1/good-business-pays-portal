@@ -61,7 +61,7 @@
           {%- endif %}
         </div>
       </div>
-      <div style="margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 20px;border:1px solid rgba(255,255,255,0.28);max-width:760px;">
+      <div data-unclaimed-banner style="margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:16px 20px;border:1px solid rgba(255,255,255,0.28);max-width:760px;">
         <span style="display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:22px;font-weight:600;color:#ffffff;"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#00ff7f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16.5v.5"></path></svg>Unclaimed profile</span>
         <span style="flex:1 1 260px;font-size:15px;line-height:22px;color:#b7cfc4;">Nobody from {{ c.company_name }} has added the company&#8217;s side of the story yet.</span>
         <a class="gbp-btn" href="/claim/?n={{ c.company_number }}&amp;name={{ c.company_name | urlencode }}" data-unclaimed>Claim this profile, free</a>

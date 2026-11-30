@@ -56,6 +56,22 @@
   function injectVerifiedMark(profile) {
     var ph = document.querySelector('.gbp-hero__heading .gbp-ph');
     if (!ph) return;
+
+    // Hide the unclaimed banner
+    var banner = document.querySelector('[data-unclaimed-banner]');
+    if (banner) banner.style.display = 'none';
+
+    // Company logo
+    if (profile.logo_r2_key) {
+      var logoEl = document.createElement('img');
+      logoEl.src = '/api/logo/' + number;
+      logoEl.alt = '';
+      logoEl.setAttribute('aria-hidden', 'true');
+      logoEl.style.cssText = 'display:block;width:72px;height:72px;object-fit:contain;background:#fff;border-radius:8px;padding:6px;margin-top:16px;';
+      ph.appendChild(logoEl);
+    }
+
+    // Claimed badge + website row
     var row = document.createElement('div');
     row.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:16px;';
     var claimedHtml =
@@ -73,13 +89,6 @@
         '</a>';
     }
     row.innerHTML = claimedHtml + websiteHtml;
-    // Hide the unclaimed banner in the hero
-    var banner = ph.querySelector('[data-unclaimed-banner]');
-    if (!banner) {
-      // Fall back: look for the unclaimed inline banner in the hero (sibling of .gbp-ph)
-      var heroBanner = document.querySelector('.gbp-hero__inner > [data-unclaimed]');
-      if (heroBanner) heroBanner.style.display = 'none';
-    }
     ph.appendChild(row);
   }
 

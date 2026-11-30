@@ -1,4 +1,20 @@
+// GET  /api/logo/:number — serves a company logo from R2
 // POST /api/logo/:number — uploads a PNG or SVG logo to R2 (max 500 KB)
+
+export async function onRequestGet(context) {
+  const { params, env } = context;
+  const { number } = params;
+
+  for (const [ext, ct] of [['png', 'image/png'], ['svg', 'image/svg+xml']]) {
+    const obj = await env.LOGOS.get(`logos/${number}.${ext}`);
+    if (obj) {
+      return new Response(obj.body, {
+        headers: { 'Content-Type': ct, 'Cache-Control': 'public, max-age=3600' },
+      });
+    }
+  }
+  return new Response('Not found', { status: 404 });
+}
 
 const MAX_BYTES = 500 * 1024;
 const ALLOWED  = ['image/png', 'image/svg+xml'];
